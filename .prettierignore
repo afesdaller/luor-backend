@@ -1,0 +1,14 @@
+# Ignore artifacts
+dist
+node_modules
+coverage
+
+# Ignore lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Ignore common project files
+.github
+.cache
+.npm
