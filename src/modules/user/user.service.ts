@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "src/infrastructure/prisma/prisma.service";
-import { UserDto } from "./dto/user.dto";
-import { Role } from "generated/prisma/enums";
+import { UserDto } from "../../common/dto/user.dto";
+import { Role } from "@prisma/client";
+
 import { UserEntity } from "./entities/user.entity";
 
 @Injectable()
@@ -27,6 +28,30 @@ export class UserService {
                 ...userDto,
             },
         });
+        return new UserEntity(user).toResponse();
+    }
+
+    async findById(id: string): Promise<UserDto | null> {
+        const user = await this.prisma.user.findUnique({
+            where: {
+                id,
+            },
+        });
+        if (!user) {
+            return null;
+        }
+        return new UserEntity(user).toResponse();
+    }
+
+    async findByTelegramId(telegramId: number): Promise<UserDto | null> {
+        const user = await this.prisma.user.findUnique({
+            where: {
+                telegramId,
+            },
+        });
+        if (!user) {
+            return null;
+        }
         return new UserEntity(user).toResponse();
     }
 

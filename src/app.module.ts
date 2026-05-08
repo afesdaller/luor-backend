@@ -7,7 +7,7 @@ import { AuthModule } from "./modules/auth/auth.module";
 @Module({
     imports: [
         ConfigModule.forRoot({
-            envFilePath: [`.env.${process.env.NODE_ENV || "development"}`, ".env"],
+            envFilePath: [`.env.${process.env.NODE_ENV || "development"}`],
             isGlobal: true,
         }),
         PrismaModule,

@@ -4,8 +4,7 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -15,8 +14,9 @@ datasource db {
 model User {
   id               String   @id @default(uuid())
   role             Role[]
-  fullName         String?
-  telegramId       String?   @unique
+  firstName        String?
+  lastName         String?
+  telegramId       Int?   @unique
   telegramUsername String?
   phone            String?  @unique
   city             String?
